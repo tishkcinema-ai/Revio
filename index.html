@@ -29,6 +29,21 @@ body{background:radial-gradient(ellipse at 50% -10%,#b3002d99,transparent 55%),r
 #tres h3,#tres .meta{margin:0}
 #tres .movie>div:last-child{display:none!important;grid-column:1/-1;margin-top:8px}
 #tres .movie.open>div:last-child{display:grid!important;grid-template-columns:repeat(3,1fr)}
+</style><style>
+:root{--bg:#120c26;--panel:#221a40;--panel2:#2b2150;--teal:#5ee7df;--violet:#b45cf0;--gold:#ffc46b;--line:#ffffff2e}
+body{background:radial-gradient(circle at 85% 8%,#2dd4bf40,transparent 35%),radial-gradient(circle at 10% 40%,#a855f755,transparent 40%),radial-gradient(circle at 80% 80%,#ec489933,transparent 40%),var(--bg);background-attachment:fixed}
+.logo{background:linear-gradient(135deg,#5ee7df,#b45cf0);box-shadow:0 0 24px #b45cf088}
+.brand h1{background:none!important;-webkit-text-fill-color:#fff;color:#fff}
+.hero{background:linear-gradient(135deg,#a855f733,#2dd4bf22);border:1px solid #c084fc88;box-shadow:0 0 40px #a855f755,inset 0 0 40px #2dd4bf22;border-radius:24px}
+.hero h2{text-shadow:0 0 24px #c084fc}.hero p{color:#eee8ff}
+.stat{background:#ffffff14;border:1px solid #b45cf088;border-radius:18px}.stat strong{color:#fff}
+.field{background:#ffffff12;border-color:#ffffff33}#tq{border-color:#5ee7df}
+.field::placeholder{color:#d5cdf0}.meta{color:#cfc6ec}
+.primary,.tab.active{background:linear-gradient(100deg,#7c3aed,#c026d3 55%,#fb923c);box-shadow:0 0 22px #c026d377}
+.secondary,.tab{background:#ffffff12;border:1px solid #ffffff2e;color:#f3efff}.tab.active{color:#fff}
+.movie:hover .poster,.movie.show .poster{box-shadow:0 0 30px #c084fc}
+.tools-menu{margin:22px 0;background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:12px}
+.tools-menu summary{cursor:pointer}.tools-menu .actions{margin:12px 0 0!important;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">🎬</div><div><h1>Revio</h1><p>REVIEW · SHARE · فیلم و زنجیرە</p></div></div><button class="profile" id="profileBtn">👤 پڕۆفایل</button></header>
@@ -38,9 +53,9 @@ body{background:radial-gradient(ellipse at 50% -10%,#b3002d99,transparent 55%),r
 <section id="formbox" class="formbox"><h2 id="formTitle">زیادکردنی فیلم یان زنجیرە</h2><form id="movieForm"><div class="formgrid"><input class="field wide" id="name" placeholder="ناوی فیلم یان زنجیرە" required><select id="kind"><option value="فیلم">فیلم</option><option value="زنجیرە">زنجیرە</option></select><input class="field" id="genre" placeholder="ژانر"><input class="field" id="poster" type="url" placeholder="لینکی پۆستەر (URL)" dir="ltr"><label class="meta wide">🖼️ یان وێنەیەک لە مۆبایلەکەت هەڵبژێرە<input class="field" type="file" id="photo" accept="image/*"></label><input class="field" id="date" type="date"><input class="field" id="rating" type="number" min="1" max="10" step="0.1" placeholder="نمرە لە ١ بۆ ١٠"><textarea class="field wide" id="review" rows="3" placeholder="ڕای خۆت و ڕەخنە... "></textarea><label class="check wide"><input type="checkbox" id="favorite"> زیادکردن بۆ دڵخوازەکان ♥</label></div><div class="formactions"><button class="primary" type="submit" id="saveBtn">پاشەکەوتکردن</button><button class="secondary" type="button" id="cancelBtn">پاشگەزبوونەوە</button></div></form></section>
 <div style="display:grid;gap:10px;margin:14px 0"><input class="field wide" id="tq" type="search" placeholder="🔎 ناوی فیلم یان زنجیرە بنووسە (ئینگلیزی)" dir="auto"><div class="wide grid" id="tres" style="max-height:420px;overflow:auto"></div></div><div class="sectionhead"><h2 id="listTitle">فیلم و زنجیرەکانت</h2><button class="primary" id="addBtn">＋ زیادکردن</button></div>
 <div class="tools"><input class="field" id="search" placeholder="گەڕان بە ناو یان ژانر..." aria-label="گەڕان"><select id="sort"><option value="new">نوێترین</option><option value="rating">بەرزترین نمرە</option><option value="az">ناو (A–Z)</option></select></div>
-<div class="actions" style="margin:0 0 14px"><button class="secondary" id="randomBtn">🎲 چی سەیر بکەم؟</button><button class="secondary" id="shareBtn">📤 ناردنی لیست</button><button class="secondary" id="exportBtn">💾 پاشەکەوتی یەدەگ</button><button class="secondary" id="importBtn">📂 گەڕاندنەوە</button><input type="file" id="importFile" accept=".json" hidden></div>
+
 <p class="meta" id="badge"></p>
-<div class="grid" id="list"></div>
+<div class="grid" id="list"></div><details class="tools-menu"><summary>⚙️ ئامرازەکان</summary><div class="actions" style="margin:0 0 14px"><button class="secondary" id="randomBtn">🎲 چی سەیر بکەم؟</button><button class="secondary" id="shareBtn">📤 ناردنی لیست</button><button class="secondary" id="exportBtn">💾 پاشەکەوتی یەدەگ</button><button class="secondary" id="importBtn">📂 گەڕاندنەوە</button><input type="file" id="importFile" accept=".json" hidden></div></details>
 <section><div class="sectionhead"><h2>👥 هاوڕێیان</h2></div><div class="tools"><input class="field" id="userQ" placeholder="گەڕان بە ناوی بەکارهێنەر" dir="auto"><button class="primary" id="userBtn">گەڕان</button></div><div id="users"></div><h3 id="theirName"></h3><div class="grid" id="theirs"></div></section><p class="meta" style="text-align:center">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></main>
 <div id="auth" style="position:fixed;inset:0;z-index:7;background:#07040a;display:grid;place-items:center;padding:20px;overflow:auto"><form id="authForm" style="width:min(360px,100%);display:grid;gap:10px"><h2 style="text-align:center">🎬 Revio</h2><input class="field" id="email" type="email" placeholder="ئیمەیڵ" dir="ltr" required><input class="field" id="pass" type="password" minlength="6" placeholder="وشەی نهێنی" dir="ltr" required><input class="field" id="uname" placeholder="ناوی بەکارهێنەر (بۆ هەژماری نوێ)" dir="ltr"><button class="primary" value="in">چوونەژوورەوە</button><button class="secondary" value="up">دروستکردنی هەژمار</button><p class="meta" id="msg"></p></form></div><div class="modal" id="profileModal"><div class="modalbox"><h3>👤 پڕۆفایلی من</h3><label class="meta" for="username">ناوی بەکارهێنەر</label><input class="field" id="username" placeholder="ناوت بنووسە"><button class="primary" id="saveProfile">پاشەکەوتکردن</button> <button class="secondary" id="closeProfile">داخستن</button></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
