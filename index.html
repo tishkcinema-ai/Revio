@@ -190,3 +190,4 @@ $('forgot').onclick=async()=>{const email=$('email').value.trim();if(!email)retu
 db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(async()=>{const password=prompt('وشەی نهێنیی نوێ (لانیکەم ٦ پیت)');if(!password)return;const {error}=await db.auth.updateUser({password});alert(error?error.message:'وشەی نهێنی گۆڕدرا ✓')},0)});
 setTab('watched');
 </script></body></html>
+<script src="sort-tmdb.js"></script>
